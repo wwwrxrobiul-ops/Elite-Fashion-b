@@ -1,0 +1,8 @@
+{
+  "name": "Elite Fashion",
+  "description": "এলিট ফ্যাশন - বাংলাদেশভিত্তিক প্রিমিয়াম ফ্যাশন ই-কমার্স ওয়েবসাইট",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Product catalog details including pricing, sizes, colors and multiple images.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "sku": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "description": { "type": "string" },
+        "images": { "type": "array" },
+        "rating": { "type": "number" },
+        "reviews": { "type": "array" }
+      },
+      "required": ["name", "category", "price", "stock", "images"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order details with dynamic status updates, tracking information, and transactions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Paid", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "paymentMethod": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "Cash on Delivery"] },
+        "paymentNumber": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "paymentAmount": { "type": "number" },
+        "screenshotUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["customerName", "customerPhone", "customerAddress", "items", "totalAmount", "status", "paymentMethod"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Saves customer interaction log and messages for administrative search and auto-replies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["messages"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Store configuration fields such as brand details, wallet numbers, payment rules, and active promotional banner/theme settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "shopName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "address": { "type": "string" },
+        "googleMapUrl": { "type": "string" },
+        "contactMobile": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "facebookUrl": { "type": "string" },
+        "instagramUrl": { "type": "string" },
+        "tiktokUrl": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "bkashWallet": { "type": "string" },
+        "nagadWallet": { "type": "string" },
+        "rocketWallet": { "type": "string" },
+        "paymentInstruction": { "type": "string" },
+        "themePreset": { "type": "string" },
+        "bannerImage": { "type": "string" },
+        "bannerTitle": { "type": "string" },
+        "bannerDescription": { "type": "string" },
+        "offerTitle": { "type": "string" },
+        "offerDescription": { "type": "string" },
+        "offerDiscount": { "type": "number" },
+        "offerImage": { "type": "string" },
+        "chatBotEnabled": { "type": "boolean" },
+        "chatBotInstructions": { "type": "string" }
+      },
+      "required": ["shopName"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Collection of all Elite Fashion items."
+    },
+    "orders": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "List of purchase orders and status tracking."
+    },
+    "chats": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Customer live AI chat sessions."
+    },
+    "settings": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Singleton configuration document for elite fashion settings."
+    }
+  }
+}
